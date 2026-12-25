@@ -174,7 +174,7 @@ def build_card():
         ("PAR", cols["par"], "ra"),
         ("BYTES", cols["bytes"], "ra"),
         ("VS PAR", cols["vs"], "ra"),
-        ("", cols["bar"], "la"),
+        ("BYTES / PAR", cols["bar"] + 118, "ra"),
     ]:
         text(draw, (x, y), label, font(21, bold=True), MUTED, anchor=anchor)
     y += 40
@@ -240,10 +240,10 @@ def build_card():
             (cols["vs"], mid),
             label,
             font(29, bold=True),
-            GREEN if diff < 0 else OVER,
+            GREEN if diff < 0 else OVER if diff > 0 else INK,
             anchor="rm",
         )
-        # Bar: my bytes against par, capped so the maze row stays on-card.
+        # Bar: my bytes against par, capped so the spiral row stays on-card.
         bar_w = 118
         draw.rounded_rectangle(
             [cols["bar"] * SS, (mid - 9) * SS, (cols["bar"] + bar_w) * SS, (mid + 9) * SS],
@@ -286,7 +286,7 @@ def build_card():
         draw,
         (left + 26, y + 76),
         "Sent and accepted on the public scorecard. "
-        "Five under par; the maze took the scenic route.",
+        "Five under par; the maze took the scenic route. Tick = par.",
         font(24),
         MUTED,
     )
